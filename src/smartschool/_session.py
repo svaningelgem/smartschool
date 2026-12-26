@@ -23,7 +23,7 @@ if TYPE_CHECKING:
     from ._credentials import Credentials
 
 try:
-    import pyotp  # ty: ignore[unresolved-import]  # optional `mfa` extra
+    import pyotp  # ty: ignore[import-not-found]  # optional `mfa` extra
 except ImportError:
     pyotp = None
 
@@ -168,7 +168,7 @@ class Smartschool(Session, DevTracingMixin):
             raise RuntimeError("Smartschool instance must have valid credentials.")
         return self.creds
 
-    def request(self, method, url, **kwargs) -> Response:  # pylint: disable=arguments-differ  # ty: ignore[invalid-method-override]  # options go by keyword
+    def request(self, method, url, **kwargs) -> Response:  # pylint: disable=arguments-differ  # ty: ignore[incompatible-method-override]  # options go by keyword
         """Override Session.request to handle auth and cookies transparently."""
         self._require_credentials()
 
@@ -193,7 +193,7 @@ class Smartschool(Session, DevTracingMixin):
             self._reset_login_attempts()
 
         # Save cookies
-        self.cookies.save(ignore_discard=True)  # ty: ignore[unresolved-attribute]  # the LWPCookieJar set in _initialize_session
+        self.cookies.save(ignore_discard=True)  # ty: ignore[missing-attribute]  # the LWPCookieJar set in _initialize_session
 
         return response
 

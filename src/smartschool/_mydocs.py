@@ -102,7 +102,7 @@ class MyDocsFile(_MyDocsItem, DownloadableFile, SessionMixin):
 
     _endpoint: ClassVar[str] = "files"
 
-    parent: MyDocsFolder = field(repr=False)
+    parent: MyDocsFolder = field(repr=False)  # ty: ignore[incompatible-mutable-override]  # only a folder can be without one
     id: str = ""
     name: str = ""
     revision_id: str = ""
