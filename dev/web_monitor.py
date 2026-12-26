@@ -44,17 +44,17 @@ import re
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from playwright.sync_api import sync_playwright  # pylint: disable=import-error  # ty: ignore[unresolved-import]  # deliberately not a project dependency
+from playwright.sync_api import sync_playwright  # pylint: disable=import-error  # ty: ignore[import-not-found]  # deliberately not a project dependency
 
 from smartschool import PathCredentials
 
 try:
-    import pyotp  # ty: ignore[unresolved-import]  # optional `mfa` extra
+    import pyotp  # ty: ignore[import-not-found]  # optional `mfa` extra
 except ImportError:
     pyotp = None
 
 if TYPE_CHECKING:
-    from playwright.sync_api import Browser, BrowserContext, Page, Playwright  # ty: ignore[unresolved-import]
+    from playwright.sync_api import Browser, BrowserContext, Page, Playwright  # ty: ignore[import-not-found]
 
 # Hosts/extensions that are never the API we are looking for.
 _BORING = re.compile(r"(static\d*\.smart-school\.net|sentry|/build/|\.(css|js|mjs|woff2?|ttf|png|jpe?g|gif|svg|ico|map))(\?|$)", re.I)
