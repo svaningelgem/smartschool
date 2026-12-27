@@ -16,14 +16,14 @@ jobs:
 
     permissions:
       id-token: write   # PyPI trusted publishing
-      contents: write   # push the regenerated changelog back to master
+      contents: write   # push the regenerated changelog back to main
 
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: master       # tag is created on master HEAD; check out the branch so we can commit to it
+          ref: main         # tag is created on main HEAD; check out the branch so we can commit to it
           fetch-depth: 0    # full history + all tags so commitizen can build the changelog
-          # Push the changelog back to the protected master with an admin PAT.
+          # Push the changelog back to the protected main with an admin PAT.
           # The default github-actions[bot] token can't bypass the required-PR
           # rule; enforce_admins is off, so an admin token pushes directly.
           token: ${{ secrets.RELEASE_PAT }}
@@ -97,9 +97,9 @@ jobs:
           # PyPI publish step drops into dist/ live on PyPI, not the GitHub release.
           gh release create "$VERSION" dist/*.whl dist/*.tar.gz --title "$VERSION" --notes-file release-notes.md
 
-      # Push the changelog to master only after a successful publish, so a failed
+      # Push the changelog to main only after a successful publish, so a failed
       # release never leaves a changelog entry for a version that isn't on PyPI.
-      - name: Commit changelog to master
+      - name: Commit changelog to main
         run: |
           if git diff --quiet -- CHANGELOG.md; then
             echo "No changelog changes to commit"
@@ -109,4 +109,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add CHANGELOG.md
           git commit -m "docs: update changelog for ${VERSION} [skip ci]"
-          git push origin HEAD:master
+          git push origin HEAD:main

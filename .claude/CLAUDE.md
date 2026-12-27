@@ -8,13 +8,13 @@ responses used as fixtures.
 
 Releases are **fully tag-driven** by `.github/workflows/release.yml` ("Publish to PyPI").
 The only manual step is pushing a **lightweight** tag in the bare `X.Y.Z` form (no `v`
-prefix — `tag_format = "$version"`) on **master HEAD**.
+prefix — `tag_format = "$version"`) on **main HEAD**.
 
 The workflow then runs `uv version <tag>` (CI-only), ruff + tests + coverage,
 `cz changelog`, `uv build`, publishes to PyPI via trusted publishing, creates the
 GitHub Release itself (`gh release create`, notes from
 `.github/changelog/release_notes.md.j2`), attaches the wheel + sdist, and commits the
-regenerated `CHANGELOG.md` back to master.
+regenerated `CHANGELOG.md` back to main.
 
 - **Do not manually `gh release create`** — a pre-existing release collides with the
   workflow's own step.
@@ -23,7 +23,7 @@ regenerated `CHANGELOG.md` back to master.
   since the last tag; commitizen excludes chore/docs/ci/deps. Squash-merge PRs with a
   conventional title so they appear.
 - Semver: `fix`/`refactor` → patch, `feat` → minor, `BREAKING CHANGE` → major.
-- The changelog push-back needs `RELEASE_PAT` to bypass the master PR rule. If only that
+- The changelog push-back needs `RELEASE_PAT` to bypass the main PR rule. If only that
   step fails, PyPI publish and the GitHub Release already succeeded.
 
 ## Exploring Smartschool endpoints

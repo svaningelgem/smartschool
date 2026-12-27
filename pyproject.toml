@@ -30,8 +30,8 @@ keyring = ["keyring>=24,<26"]
 [project.urls]
 Homepage = "https://github.com/svaningelgem/smartschool"
 "Source Code" = "https://github.com/svaningelgem/smartschool"
-Changelog = "https://github.com/svaningelgem/smartschool/blob/master/CHANGELOG.md"
-License = "https://github.com/svaningelgem/smartschool/blob/master/LICENSE"
+Changelog = "https://github.com/svaningelgem/smartschool/blob/main/CHANGELOG.md"
+License = "https://github.com/svaningelgem/smartschool/blob/main/LICENSE"
 
 [dependency-groups]
 dev = [
