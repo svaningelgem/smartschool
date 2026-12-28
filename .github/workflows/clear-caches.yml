@@ -5,6 +5,10 @@ on:
     - cron: '0 0 1 * *'  # First day of the month >> Just clean all the caches
   workflow_dispatch:
 
+permissions:
+  contents: read
+  actions: write  # delete caches
+
 jobs:
   clear-caches:
     runs-on: ubuntu-latest
